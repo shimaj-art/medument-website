@@ -33,7 +33,7 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a class="nav-link hide-sm" href="#how">How it works</a>
-      <a class="btn btn-small btn-light" href="mailto:hello@medument.com?subject=Medument%20demo">Request a demo</a>
+      <a class="btn btn-small btn-light" href="mailto:hello@medument.com?subject=Medument%20demo" data-demo>Request a demo</a>
     </nav>
   </div>
 </header>
@@ -49,7 +49,7 @@
         <h1>Every record in hand <span>before the patient sits down.</span></h1>
         <p class="lead">Medument helps your office collect the documents each appointment needs — X-rays, medical clearances, referral records, treatment plans — and shows you at a glance what is still missing.</p>
         <div class="cta-row">
-          <a class="btn btn-light" href="mailto:hello@medument.com?subject=Medument%20demo">Request a demo</a>
+          <a class="btn btn-light" href="mailto:hello@medument.com?subject=Medument%20demo" data-demo>Request a demo</a>
           <a class="btn btn-outline" href="#how">See how it works</a>
         </div>
       </div>
@@ -196,7 +196,7 @@
     <div class="wrap cta-inner">
       <h2 id="contact-h">See Medument in action.</h2>
       <p>Tell us about your practice and we’ll show you how it works.</p>
-      <a class="btn btn-light" href="mailto:hello@medument.com?subject=Medument%20demo">Request a demo</a>
+      <a class="btn btn-light" href="mailto:hello@medument.com?subject=Medument%20demo" data-demo>Request a demo</a>
       <p class="mail"><a href="mailto:hello@medument.com">hello@medument.com</a></p>
     </div>
   </section>
@@ -207,5 +207,35 @@
     <span>© 2026 Medument LLC</span>
   </div>
 </footer>
+<dialog class="demo" id="demo" aria-label="Request a demo" data-endpoint="https://app.medument.com/api/demo-request">
+  <div class="demo-box">
+    <button class="demo-x" type="button" data-close aria-label="Close">&#215;</button>
+    <form class="demo-card" novalidate>
+      <h2>Request a demo</h2>
+      <p class="demo-sub">Pick a day and time that suits you. We’ll email you to confirm.</p>
+      <label class="demo-field"><span>Name</span><input name="name" autocomplete="name" maxlength="100"></label>
+      <p class="demo-error" data-for="name" role="alert"></p>
+      <label class="demo-field"><span>Work email</span><input name="workEmail" type="email" autocomplete="email" maxlength="254"></label>
+      <p class="demo-error" data-for="workEmail" role="alert"></p>
+      <p class="demo-hint" hidden>A work email is better, if you have one.</p>
+      <fieldset><legend>Day</legend><div class="demo-days"></div></fieldset>
+      <fieldset><legend>Time (Pacific), 30 minutes</legend><div class="demo-times"></div></fieldset>
+      <p class="demo-error demo-failed" role="alert"></p>
+      <button class="demo-go" type="submit">Request demo</button>
+    </form>
+    <div class="demo-card demo-done" hidden>
+      <div class="demo-tick" aria-hidden="true">&#10003;</div>
+      <h2>Request sent</h2>
+      <p class="demo-sub"><span class="demo-when"></span><br>We’ll email you to confirm.</p>
+      <button class="demo-go" type="button" data-close>Done</button>
+    </div>
+    <div class="demo-art" aria-hidden="true">
+      <div class="demo-shadow"></div>
+      <img src="assets/navi-login.png" width="561" height="700" alt="" loading="lazy">
+      <p>Every record in hand before the visit.</p>
+    </div>
+  </div>
+</dialog>
+<script src="demo.js"></script>
 </body>
 </html>

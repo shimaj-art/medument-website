@@ -169,6 +169,51 @@ h3{margin:0 0 8px;font-size:19px;color:var(--navy);letter-spacing:-.01em}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--muted)}
 
+/* the "Request a demo" pop-up, in the app's sign-in style */
+.demo{width:min(940px,100% - 20px);max-width:none;max-height:calc(100dvh - 20px);padding:0;border:0;border-radius:28px;overflow:auto;color:#172a43;
+  background:radial-gradient(90% 70% at 0% 100%,rgba(62,84,66,.85),rgba(62,84,66,0) 60%),radial-gradient(80% 60% at 100% 100%,rgba(34,62,74,.8),rgba(34,62,74,0) 60%),linear-gradient(180deg,#223556,#2D5591 40%,#2D5591);box-shadow:0 40px 90px -20px rgba(2,10,32,.75)}
+.demo::backdrop{background:rgba(4,16,42,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body:has(.demo[open]){overflow:hidden}
+.demo [hidden]{display:none!important}
+.demo-box{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:14px;padding:14px}
+.demo-card{margin:0;min-width:0;border-radius:18px;border:1px solid rgba(255,255,255,.95);background:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.76));box-shadow:inset 0 1px 2px rgba(255,255,255,.65);padding:30px 32px;display:flex;flex-direction:column;gap:14px}
+.demo-card h2{margin:0;font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.01em;color:#172a43}
+.demo-sub{margin:-8px 0 2px;font-size:14px;color:#243b55}
+.demo-field{display:block;height:52px;border:1px solid #46566c;border-radius:8px;padding:5px 16px}
+.demo-field:focus-within{background:rgba(255,255,255,.5);box-shadow:0 0 0 3px rgba(23,42,67,.2)}
+.demo-field.bad{border-color:#9b1c1c}
+.demo-field span{display:block;font-size:11px;line-height:16px;color:#46566c}
+.demo-field input{display:block;width:100%;border:0;padding:0;background:transparent;font:inherit;font-size:14px;line-height:22px;color:#172a43;outline:none}
+.demo-error{margin:-8px 0 0;font-size:13px;color:#9b1c1c}
+.demo-error:empty{display:none}
+.demo-failed{margin:0}
+.demo-hint{margin:-8px 0 0;font-size:12.5px;color:#243b55}
+.demo fieldset{border:0;margin:0;padding:0;min-width:0}
+.demo legend{padding:0;margin-bottom:8px;font-size:12px;font-weight:600;color:#243b55}
+.demo-days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.demo-times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.demo-chip{position:relative;cursor:pointer}
+.demo-chip input{position:absolute;opacity:0;pointer-events:none}
+.demo-chip span{display:block;border:1px solid rgba(23,42,67,.28);border-radius:10px;background:rgba(255,255,255,.55);text-align:center;padding:7px 0;font-size:12px;line-height:1.35;color:#46566c}
+.demo-chip b{display:block;font-size:17px;color:#172a43}
+.demo-times .demo-chip span{font-size:13px;color:#172a43;padding:9px 0}
+.demo-chip input:checked + span{background:#172a43;border-color:#172a43;color:#C9DAF6}
+.demo-times input:checked + span,.demo-chip input:checked + span b{color:#fff}
+.demo-chip input:focus-visible + span{outline:3px solid #1F6FE5;outline-offset:2px}
+.demo-go{flex:none;height:48px;border:0;border-radius:8px;background:#172a43;color:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.demo-go:hover:not(:disabled){background:#0f1f33}
+.demo-go:disabled{opacity:.85;cursor:progress}
+.demo-done{justify-content:center;align-items:center;text-align:center}
+.demo-done .demo-sub{margin:0}
+.demo-done .demo-go{align-self:stretch}
+.demo-tick{width:56px;height:56px;border-radius:50%;background:#172a43;color:#fff;display:grid;place-items:center;font-size:26px}
+.demo-art{position:relative;border-radius:18px;background:#B5CDE3;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;min-height:510px}
+.demo-art img{position:relative;height:300px;width:auto;transform:scaleX(-1);margin-bottom:56px}
+.demo-shadow{position:absolute;bottom:44px;left:18%;width:64%;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(27,42,68,.3),transparent)}
+.demo-art p{position:absolute;bottom:18px;left:16px;right:16px;margin:0;text-align:center;font-size:12.5px;font-weight:500;color:#33415A}
+.demo-x{position:absolute;right:26px;top:26px;z-index:2;width:32px;height:32px;border:0;border-radius:8px;background:rgba(255,255,255,.75);color:#172a43;font-size:20px;line-height:1;cursor:pointer}
+@media(max-width:760px){.demo-box{grid-template-columns:minmax(0,1fr);gap:0;padding:10px}.demo-art{display:none}.demo-card{padding:24px 18px}.demo-x{right:20px;top:20px}}
+
 @media (max-width:1000px){
 }
 @media (max-width:900px){
